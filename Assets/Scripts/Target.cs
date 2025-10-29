@@ -54,8 +54,11 @@ public class Target : MonoBehaviour
 
     private void OnMouseDown()
     {
-        Destroy(gameObject);
-        gameManager.UpdateScore(pointValue);
-        Instantiate(explosionEffect, transform.position, explosionEffect.transform.rotation);
+       if (gameManager.isGameActive)
+       {
+            Destroy(gameObject);
+            gameManager.UpdateScore(pointValue);
+            Instantiate(explosionEffect, transform.position, explosionEffect.transform.rotation);
+       }
     }
 }
